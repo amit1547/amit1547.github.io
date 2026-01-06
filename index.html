@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAG Technosolution</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(to right, #ffffff, #f8f9fa);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.0);
+        }
+
+        nav {
+            background: linear-gradient(to right, #002447, #003366, #002447);
+            padding: 10px 0;
+            margin-top: 80px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            /* Remove overflow-x: auto */
+            display: flex;
+            justify-content: center; /* Center the navigation */
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            white-space: nowrap;
+            flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+            justify-content: center; /* Center items */
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ffffff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover:before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            perspective: 1000px;
+        }
+
+        section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            transform-origin: top center;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        section.active {
+            display: block;
+            opacity: 1;
+            animation: sectionFadeIn 0.5s ease forwards;
+        }
+
+        @keyframes sectionFadeIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .section-image {
+            width: 100%;
+            height: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .section-image:hover {
+            transform: scale(1.01);
+        }
+
+        h1 {
+            color: #003366;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h1:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #003366, #0066cc);
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 8px; /* Slightly reduce gap on mobile */
+                padding: 0 5px;
+            }
+            
+            .nav-links a {
+                padding: 8px 10px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo-link">
+                <img src="https://i.ibb.co/2jVWmBr/1.png" alt="NAG Technosolution Logo" border="0" class="logo">
+            </a>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#industries">Industries</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#mqtt">MQTT</a></li>
+                <li><a href="#leadership">Leadership</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <main>
+        <section id="about" class="active">
+            <!-- Removed link, keeping only image -->
+            <img src="https://i.ibb.co/QCc34GN/2.png" alt="About Us" class="section-image">
+        </section>
+
+        <section id="services">
+            <img src="https://i.ibb.co/xfF7t3P/3.png" alt="Services and Solutions" class="section-image">
+        </section>
+
+        <section id="industries">
+            <img src="https://i.ibb.co/gvRdsWx/4.png" alt="Target Industries" class="section-image">
+        </section>
+
+        <section id="technology">
+            <img src="https://i.ibb.co/khfGB5X/5.png" alt="Technology and Expertise" class="section-image">
+        </section>
+
+        <section id="mqtt">
+            <img src="https://i.ibb.co/9pjVN82/6.png" alt="MQTT Services" class="section-image">
+        </section>
+
+        <section id="leadership">
+            <img src="https://i.ibb.co/LN0RKZC/7.png" alt="Leadership Team" class="section-image">
+        </section>
+
+        <section id="contact">
+            <img src="https://i.ibb.co/9bGLYST/8.png" alt="Contact Information" class="section-image">
+        </section>
+    </main>
+
+    <script>
+        // Handle navigation and logo clicks
+        document.querySelectorAll('.nav-links a, .logo-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // For logo click, use 'about' as the target
+                const targetId = link.classList.contains('logo-link') ? 'about' : link.getAttribute('href').substring(1);
+                
+                // Hide all sections
+                document.querySelectorAll('section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show target section
+                document.getElementById(targetId).classList.add('active');
+                
+                // Scroll to top smoothly
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
